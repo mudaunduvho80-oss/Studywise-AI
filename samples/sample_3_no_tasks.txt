@@ -1,0 +1,7 @@
+Introduction to Networking
+
+A computer network is a group of connected devices that share information and resources. Networks can be wired or wireless.
+
+A router forwards data between networks. A switch connects devices within a local area network. IP addresses identify devices on an IP network.
+
+This lesson introduced the basic purpose of routers, switches and IP addressing.

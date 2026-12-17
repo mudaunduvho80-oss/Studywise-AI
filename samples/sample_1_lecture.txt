@@ -1,0 +1,10 @@
+Database Systems — Week 4
+
+Today we covered primary keys, foreign keys and referential integrity. A primary key uniquely identifies each row in a table. A foreign key links records between related tables.
+
+Tasks:
+- Nduvho must complete the normalisation exercise.
+- Submit the database worksheet on 2027-01-12.
+- Review the examples before the next class.
+
+Remember that a foreign key can reference a primary key in another table.

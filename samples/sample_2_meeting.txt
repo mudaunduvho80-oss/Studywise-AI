@@ -1,0 +1,10 @@
+Group Project Meeting
+
+The team discussed the student dashboard. Thabo will prepare the first dashboard wireframe. The team agreed that the dashboard should show attendance and assessment progress.
+
+Action points:
+- Thabo to send the wireframe by 2027-01-08.
+- Everyone should review the wireframe before the next meeting.
+- The group needs to decide which chart library to use.
+
+The next meeting date has not been confirmed.
