@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyWise AI organises study notes and action items.">
+    <title>{% block title %}StudyWise AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="{{ url_for('dashboard') }}">
+                <span class="brand-mark">S</span>
+                <span>StudyWise <b>AI</b></span>
+            </a>
+            <p class="nav-caption">WORKSPACE</p>
+            <nav class="main-nav">
+                <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Dashboard</a>
+                <a class="nav-link {% if request.endpoint == 'analyze' %}active{% endif %}" href="{{ url_for('analyze') }}"><span>✦</span> AI Notes Analyzer</a>
+                <a class="nav-link {% if request.endpoint == 'tasks_page' %}active{% endif %}" href="{{ url_for('tasks_page') }}"><span>☷</span> My Tasks</a>
+                <a class="nav-link {% if request.endpoint == 'planner' %}active{% endif %}" href="{{ url_for('planner') }}"><span>▤</span> Study Planner</a>
+                <a class="nav-link {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}"><span>◷</span> Notes History</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon">✧</span>
+                    <strong>Small steps add up.</strong>
+                    <p>Keep your next study action clear and achievable.</p>
+                </div>
+                <div class="profile-row">
+                    <div class="avatar">SW</div>
+                    <div><strong>My workspace</strong><small>Personal study space</small></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+                <div class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Dashboard{% endblock %}</div>
+                <a class="topbar-action" href="{{ url_for('analyze') }}">＋ <span>New analysis</span></a>
+            </header>
+
+            <section class="page-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-list">
+                            {% for category, message in messages %}
+                                <div class="flash {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+                <footer class="footer">StudyWise AI <span>·</span> Your studies, organised intelligently.</footer>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

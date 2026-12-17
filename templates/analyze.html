@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}AI Notes Analyzer | StudyWise AI{% endblock %}
+{% block breadcrumb %}AI Notes Analyzer{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">STUDY SMARTER</p>
+    <h1>AI Notes <span>Analyzer</span></h1>
+    <p class="muted">Paste lecture notes, meeting notes or a study discussion. StudyWise will organise the key ideas and clear action items.</p>
+</div>
+<div class="analyzer-layout">
+    <form class="panel analyzer-form" method="POST" action="{{ url_for('analyze') }}">
+        <div class="panel-heading"><div><p class="eyebrow">STEP 01</p><h2>Your source notes</h2></div><span class="step-badge">Input</span></div>
+        <label for="title">Note title</label>
+        <input id="title" name="title" type="text" maxlength="120" value="{{ title }}" placeholder="e.g. Database Systems — Week 4">
+        <label for="subject">Subject <span class="optional">Optional</span></label>
+        <input id="subject" name="subject" type="text" maxlength="80" value="{{ subject }}" placeholder="e.g. Database Systems">
+        <div class="label-row"><label for="content">Paste your notes</label><span id="charCount">0 characters</span></div>
+        <textarea id="content" name="content" rows="15" required placeholder="Paste your lecture notes or discussion here...">{{ content }}</textarea>
+        <div class="privacy-note"><span>ⓘ</span> Only include information you are allowed to use. Review AI-generated tasks before relying on them.</div>
+        <button class="button button-primary full-button" type="submit">✦ Analyse my notes</button>
+    </form>
+    <aside class="panel guide-panel">
+        <div class="guide-art"><span>✦</span><i></i><b></b></div>
+        <p class="eyebrow">WHAT YOU GET</p>
+        <h2>From long notes to clear actions.</h2>
+        <div class="guide-point"><span>01</span><div><strong>Short summary</strong><p>A quick overview of the main ideas.</p></div></div>
+        <div class="guide-point"><span>02</span><div><strong>Action items</strong><p>Tasks extracted only when an action is clear.</p></div></div>
+        <div class="guide-point"><span>03</span><div><strong>Organised tasks</strong><p>Keep tasks together across different notes.</p></div></div>
+        <div class="notice-box"><strong>Accuracy matters</strong><p>Missing owners and deadlines are shown as “Not specified”. StudyWise does not guess them.</p></div>
+    </aside>
+</div>
+{% endblock %}

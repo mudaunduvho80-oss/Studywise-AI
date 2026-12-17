@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My Tasks | StudyWise AI{% endblock %}
+{% block breadcrumb %}My Tasks{% endblock %}
+{% block content %}
+<div class="page-heading split-heading"><div><p class="eyebrow">STAY ON TRACK</p><h1>My <span>Tasks</span></h1><p class="muted">All your action items in one place, including tasks from different notes.</p></div></div>
+<div class="panel add-task-panel">
+    <div class="panel-heading"><div><p class="eyebrow">ADD MANUALLY</p><h2>Create a task</h2></div></div>
+    <form class="manual-task-form" method="POST" action="{{ url_for('add_task') }}">
+        <input name="title" required maxlength="180" placeholder="What do you need to do?">
+        <input name="subject" maxlength="80" placeholder="Subject">
+        <input name="owner" maxlength="100" placeholder="Owner (optional)">
+        <input name="due_date" type="date" aria-label="Due date">
+        <select name="priority"><option>Medium</option><option>High</option><option>Low</option></select>
+        <button class="button button-primary" type="submit">Add task</button>
+        <input class="description-input" name="description" maxlength="500" placeholder="Extra details (optional)">
+    </form>
+</div>
+<div class="panel">
+    <div class="panel-heading filter-heading"><div><p class="eyebrow">YOUR ACTION LIST</p><h2>All tasks <span class="count-chip">{{ tasks|length }}</span></h2></div>
+        <form class="filters" method="GET">
+            <select name="status" aria-label="Filter by status"><option value="all" {% if selected_status == 'all' %}selected{% endif %}>All status</option><option value="Pending" {% if selected_status == 'Pending' %}selected{% endif %}>Pending</option><option value="Done" {% if selected_status == 'Done' %}selected{% endif %}>Done</option></select>
+            <select name="priority" aria-label="Filter by priority"><option value="all" {% if selected_priority == 'all' %}selected{% endif %}>All priority</option><option value="High" {% if selected_priority == 'High' %}selected{% endif %}>High</option><option value="Medium" {% if selected_priority == 'Medium' %}selected{% endif %}>Medium</option><option value="Low" {% if selected_priority == 'Low' %}selected{% endif %}>Low</option></select>
+            <button class="button button-soft" type="submit">Filter</button>
+        </form>
+    </div>
+    {% if tasks %}
+        <div class="task-list task-list-large">
+        {% for task in tasks %}
+            <article class="task-row task-row-edit">
+                <form method="POST" action="{{ url_for('task_toggle', task_id=task.id) }}"><button class="check-button {% if task.status == 'Done' %}checked{% endif %}" aria-label="Toggle task status">{% if task.status == 'Done' %}✓{% endif %}</button></form>
+                <div class="task-main"><strong class="{% if task.status == 'Done' %}completed{% endif %}">{{ task.title }}</strong><small>{{ task.subject or 'General' }} · Owner: {{ task.owner or 'Not specified' }} · Due: {{ task.due_date|pretty_date }}</small>{% if task.description %}<small>{{ task.description }}</small>{% endif %}</div>
+                <span class="priority {{ task.priority|lower }}">{{ task.priority }}</span>
+                <details class="edit-details"><summary>Edit</summary>
+                    <form class="edit-task-form" method="POST" action="{{ url_for('task_update', task_id=task.id) }}">
+                        <label>Task title<input name="title" required value="{{ task.title }}"></label>
+                        <label>Description<input name="description" value="{{ task.description }}"></label>
+                        <label>Subject<input name="subject" value="{{ task.subject }}"></label>
+                        <label>Owner<input name="owner" value="{{ task.owner }}"></label>
+                        <label>Due date<input type="date" name="due_date" value="{{ task.due_date }}"></label>
+                        <label>Priority<select name="priority"><option {% if task.priority == 'Low' %}selected{% endif %}>Low</option><option {% if task.priority == 'Medium' %}selected{% endif %}>Medium</option><option {% if task.priority == 'High' %}selected{% endif %}>High</option></select></label>
+                        <label>Status<select name="status"><option {% if task.status == 'Pending' %}selected{% endif %}>Pending</option><option {% if task.status == 'Done' %}selected{% endif %}>Done</option></select></label>
+                        <button class="button button-primary" type="submit">Save changes</button>
+                    </form>
+                </details>
+                <form method="POST" action="{{ url_for('task_delete', task_id=task.id) }}" onsubmit="return confirm('Delete this task?')"><button class="icon-button delete-button" aria-label="Delete task">×</button></form>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><div class="empty-icon">✓</div><strong>No tasks match this filter.</strong><p>Try another filter or add a task above.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

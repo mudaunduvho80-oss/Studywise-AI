@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Study Planner | StudyWise AI{% endblock %}
+{% block breadcrumb %}Study Planner{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">PLAN YOUR NEXT MOVE</p><h1>Study <span>Planner</span></h1><p class="muted">A simple view of pending tasks that can help you decide what to work on next.</p></div>
+<div class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">PENDING WORK</p><h2>Upcoming actions</h2></div><a class="text-link" href="{{ url_for('tasks_page') }}">Manage tasks →</a></div>
+    {% if tasks %}
+        <div class="planner-list">
+        {% for task in tasks %}
+            <div class="planner-item">
+                <div class="planner-date"><strong>{{ task.due_date|pretty_date }}</strong><small>Due date</small></div>
+                <div class="planner-task"><strong>{{ task.title }}</strong><small>{{ task.subject or 'General subject' }} · {{ task.owner or 'Owner not specified' }}</small></div>
+                <span class="priority {{ task.priority|lower }}">{{ task.priority }}</span>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><div class="empty-icon">▤</div><strong>You have no pending tasks.</strong><p>Analyse your notes or add tasks to start planning.</p><a class="text-link" href="{{ url_for('analyze') }}">Analyse notes →</a></div>
+    {% endif %}
+</div>
+<div class="notice-box planner-note"><strong>Planning tip</strong><p>Choose one task, estimate how long it will take, and schedule a study session. This version organises tasks; it does not automatically create calendar events.</p></div>
+{% endblock %}

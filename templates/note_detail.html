@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} | StudyWise AI{% endblock %}
+{% block breadcrumb %}Analysis result{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">ANALYSIS SAVED</p>
+    <h1>{{ note.title }}</h1>
+    <p class="muted">Created {{ note.created_at[:16].replace('T', ' at ') }}</p>
+</div>
+<section class="panel result-summary">
+    <p class="eyebrow">AI SUMMARY</p>
+    <p class="summary-text">{{ note.summary }}</p>
+</section>
+<div class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">NEXT STEPS</p><h2>Action items <span class="count-chip">{{ tasks|length }}</span></h2></div><a class="text-link" href="{{ url_for('tasks_page') }}">All tasks →</a></div>
+    {% if tasks %}
+        <div class="task-table-wrap"><table class="task-table"><thead><tr><th>Task</th><th>Owner</th><th>Due date</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+        {% for task in tasks %}
+            <tr><td><strong>{{ task.title }}</strong><small>{{ task.description }}</small></td><td>{{ task.owner or 'Not specified' }}</td><td>{{ task.due_date|pretty_date }}</td><td><span class="priority {{ task.priority|lower }}">{{ task.priority }}</span></td><td>{{ task.status }}</td></tr>
+        {% endfor %}
+        </tbody></table></div>
+    {% else %}
+        <div class="empty-state compact"><strong>No clear action items found.</strong><p>This is okay. The notes may contain information but no specific tasks.</p></div>
+    {% endif %}
+</div>
+<div class="panel original-notes"><p class="eyebrow">ORIGINAL NOTES</p><pre>{{ note.content }}</pre></div>
+<a class="button button-primary" href="{{ url_for('analyze') }}">＋ Analyse more notes</a>
+{% endblock %}
