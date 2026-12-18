@@ -80,7 +80,7 @@ def analyze_notes(content):
 
         client = Groq(api_key=api_key)
         completion = client.chat.completions.create(
-            model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
             temperature=0,
             response_format={"type": "json_object"},
             messages=[
